@@ -1,4 +1,3 @@
-// src/app/page.js
 'use client'; 
 import React, { useState, useEffect } from "react";
 import QuestionInput from "./components/QuestionInput";
@@ -42,7 +41,8 @@ export default function Home() {
         { !currentAnswer && !isLoading && 
             <div className="placeholder-text">
                 <h2>Live Visualization Display</h2>
-                <p>Ask a question about "Newton's Laws", "Photosynthesis", etc. to see visuals here.</p>
+                {/* THIS IS THE CORRECTED LINE */}
+                <p>{`Ask a question about "Newton's Laws", "Photosynthesis", etc. to see visuals here.`}</p>
             </div>
         }
         <VisualizationCanvas 
