@@ -1,42 +1,211 @@
+/* src/app/globals.css */
+
+/* 1. Modern Dark Theme Color Palette & Font Setup */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
+  --background-color: #121212;      /* A deep, neutral dark background */
+  --panel-background: #1e1e1e;      /* A slightly lighter dark for panels */
+  --primary-accent: #bb86fc;        /* A vibrant purple, great for dark themes */
+  --primary-accent-hover: #a56ef0;
+  --text-color-primary: #e1e1e6;    /* Off-white for high readability */
+  --text-color-secondary: #a8a8b3;  /* Lighter gray for secondary text */
+  --border-color: #333333;          /* Subtle border color */
+  --shadow-color: rgba(0, 0, 0, 0.4); /* Darker shadows */
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background-color: var(--background-color);
+  color: var(--text-color-primary);
 }
 
-* {
+/* 2. Main App Layout */
+.App {
+  display: flex;
+  height: 100vh;
+  padding: 40px;
   box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+  gap: 40px;
+  justify-content: center;
+  align-items: center;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+.visualization-panel,
+.chat-panel {
+  background-color: var(--panel-background);
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  padding: 32px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+.visualization-panel {
+  flex-basis: 550px;
+  height: 600px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chat-panel {
+  flex-basis: 450px;
+  height: 600px;
+}
+
+/* 3. Improved Typography */
+h1 {
+  font-size: 28px;
+  margin: 0 0 24px 0;
+  color: var(--text-color-primary);
+}
+
+.placeholder-text {
+  text-align: center;
+  color: var(--text-color-secondary);
+}
+
+.placeholder-text h2 {
+  margin-top: 0;
+  color: var(--text-color-primary);
+}
+
+/* 4. Polished Components (Inputs, Buttons, Cards) */
+form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+form input {
+  flex-grow: 1;
+  background-color: var(--background-color);
+  color: var(--text-color-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 16px;
+  outline: none;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+form input:focus {
+  box-shadow: 0 0 0 3px rgba(187, 134, 252, 0.2);
+  border-color: var(--primary-accent);
+}
+
+form button {
+  background-color: var(--primary-accent);
+  color: #121212; /* Dark text on a light purple button for contrast */
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+form button:hover {
+  background-color: var(--primary-accent-hover);
+}
+
+form button:disabled {
+  background-color: var(--border-color);
+  color: var(--text-color-secondary);
+  cursor: not-allowed;
+}
+
+.controls {
+  display: flex;
+  gap: 16px;
+}
+
+.controls button {
+  background-color: transparent;
+  color: var(--primary-accent);
+  border: 1px solid var(--primary-accent);
+  border-radius: 8px;
+  padding: 10px 24px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.controls button:hover {
+  background-color: var(--primary-accent);
+  color: #121212;
+}
+
+.controls button:disabled {
+  border-color: var(--border-color);
+  color: var(--text-color-secondary);
+  cursor: not-allowed;
+  background-color: transparent;
+}
+
+.answer-display {
+  flex-grow: 1;
+  overflow-y: auto;
+}
+
+.question-card, .answer-card {
+  padding: 16px;
+  border-radius: 12px;
+  background-color: var(--background-color);
+  border: 1px solid var(--border-color);
+  margin-bottom: 16px;
+  animation: fadeIn 0.5s ease;
+}
+
+.answer-card strong, .question-card strong {
+  color: var(--primary-accent);
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* 5. Better Loading State & Transitions */
+.answer-card.loading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-color-secondary);
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid var(--border-color);
+  border-top-color: var(--primary-accent);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
   }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Canvas Styling */
+canvas {
+  /* This is the only line that changed */
+  background: #ffffff !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 12px !important;
 }
